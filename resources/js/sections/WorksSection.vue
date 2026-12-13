@@ -22,12 +22,8 @@ watch(playing, (v) => (document.body.style.overflow = v ? 'hidden' : ''));
             <span class="text-sm text-zinc-500">{{ videos.length + reels.length }} projects</span>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 sm:gap-5">
-            <VideoCard v-for="v in videos" :key="v.id" :video="v" @play="playing = v" />
-        </div>
-
-        <h3 class="mt-14 mb-5 flex flex-wrap items-baseline gap-x-3 font-display text-xl font-semibold text-white">
-            Client Reels
+        <h3 class="mb-5 flex flex-wrap items-baseline gap-x-3 font-display text-xl font-semibold text-white">
+            Short-form
             <span class="text-sm font-normal text-zinc-500">TikTok and Instagram</span>
         </h3>
 
@@ -43,6 +39,11 @@ watch(playing, (v) => (document.body.style.overflow = v ? 'hidden' : ''));
             />
         </div>
         <p class="mt-2 text-center text-xs text-zinc-500 sm:hidden">Swipe to see more reels.</p>
+
+        <h3 class="mt-14 mb-5 font-display text-xl font-semibold text-white">Long-form</h3>
+        <div class="grid gap-4 sm:grid-cols-2 sm:gap-5">
+            <VideoCard v-for="v in videos" :key="v.id" :video="v" @play="playing = v" />
+        </div>
 
         <!-- Video player -->
         <Transition name="page">
