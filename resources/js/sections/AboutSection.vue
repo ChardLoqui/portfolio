@@ -1,7 +1,6 @@
 <script setup>
 import PhotoCredit from "../components/PhotoCredit.vue";
 import BrandLogo from "../components/BrandLogo.vue";
-import ExternalIcon from "../components/ExternalIcon.vue";
 import { asset } from "../base";
 
 // Wording follows ASD-STE100 Simplified Technical English:
@@ -26,7 +25,6 @@ const creators = [
     {
         name: "DJ Perez",
         handle: "@djperezzz",
-        url: "https://www.tiktok.com/@djperezzz",
         text: "Short-form videos for TikTok and Instagram.",
     },
 ];
@@ -135,13 +133,10 @@ const software = [
                     <h3 class="font-display text-2xl font-bold text-white">
                         Creators I Worked With
                     </h3>
-                    <a
+                    <div
                         v-for="c in creators"
                         :key="c.handle"
-                        :href="c.url"
-                        target="_blank"
-                        rel="noopener"
-                        class="group mt-5 flex items-center gap-4 rounded-2xl border border-line bg-panel p-5 transition hover:border-accent/50"
+                        class="mt-5 flex items-center gap-4 rounded-2xl border border-line bg-panel p-5"
                     >
                         <span
                             class="flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-amber-400 font-display text-lg font-bold text-white"
@@ -162,10 +157,7 @@ const software = [
                                 >{{ c.handle }}, {{ c.text }}</span
                             >
                         </span>
-                        <span class="text-zinc-500 group-hover:text-white"
-                            ><ExternalIcon
-                        /></span>
-                    </a>
+                    </div>
                 </div>
 
                 <!-- Software -->
