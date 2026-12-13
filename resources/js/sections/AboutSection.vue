@@ -6,6 +6,14 @@ import { asset } from "../base";
 // Wording follows ASD-STE100 Simplified Technical English:
 // short sentences, active voice, one idea per sentence.
 
+const points = [
+    "I edit many types of videos.",
+    "My specialty is montages, mainly automotive and real estate videos.",
+    "My edits have more than 1 million views across client projects.",
+    "I start each video with a strong hook. The hook stops the scroll in the first seconds.",
+    "I edit for viewer retention. I cut slow parts, match each cut to the music and keep the pace high.",
+];
+
 const skills = [
     "Hooks",
     "Viewer Retention",
@@ -75,22 +83,20 @@ const software = [
                     >
                         I make videos that people watch to the end.
                     </h2>
-                    <div
-                        class="mt-6 space-y-4 text-base leading-relaxed text-zinc-400 sm:text-lg"
+                    <ul
+                        class="mt-6 space-y-3 text-base leading-relaxed text-zinc-400 sm:text-lg"
                     >
-                        <p>
-                            I edit many types of videos. My specialty is
-                            montages, mainly automotive and real estate videos.
-                            My edits have more than 1 million views across
-                            client projects.
-                        </p>
-                        <p>
-                            I start each video with a strong hook. The hook
-                            stops the scroll in the first seconds. Then I edit
-                            for viewer retention. I cut slow parts, match each
-                            cut to the music and keep the pace high.
-                        </p>
-                    </div>
+                        <li
+                            v-for="p in points"
+                            :key="p"
+                            class="flex gap-3"
+                        >
+                            <span
+                                class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent"
+                            ></span>
+                            <span>{{ p }}</span>
+                        </li>
+                    </ul>
 
                     <ul class="mt-6 flex flex-wrap gap-2">
                         <li
