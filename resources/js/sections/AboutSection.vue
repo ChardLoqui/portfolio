@@ -6,6 +6,22 @@ import { asset } from "../base";
 // Wording follows ASD-STE100 Simplified Technical English:
 // short sentences, active voice, one idea per sentence.
 
+// Short facts under the heading. Edit "text" to change them.
+const facts = [
+    {
+        text: "Based in the Philippines",
+        icon: ["M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z", "M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"],
+    },
+    {
+        text: "Freelance Video Editor",
+        icon: ["M4 8h16v11H4z", "M9 8V5h6v3"],
+    },
+    {
+        text: "5+ Years Editing",
+        icon: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z", "M12 7v5l3 2"],
+    },
+];
+
 const points = [
     "Montages, mostly cars and real estate.",
     "1M+ views across client projects.",
@@ -83,6 +99,26 @@ const software = [
                     >
                         I just make people keep watching.
                     </h2>
+
+                    <!-- Quick facts -->
+                    <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-300">
+                        <li v-for="f in facts" :key="f.text" class="flex items-center gap-2">
+                            <svg
+                                class="size-4 shrink-0 text-accent"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path v-for="d in f.icon" :key="d" :d="d" />
+                            </svg>
+                            {{ f.text }}
+                        </li>
+                    </ul>
+
                     <ul
                         class="mt-6 space-y-3 text-base leading-relaxed text-zinc-400 sm:text-lg"
                     >
