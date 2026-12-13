@@ -51,10 +51,6 @@ const software = [
                     </h2>
                     <div class="mt-6 space-y-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
                         <p>
-                            I am a BS Information Technology student at the University of Santo Tomas. I live and work in the
-                            Philippines.
-                        </p>
-                        <p>
                             I edit many types of videos. My specialty is montages, mainly automotive and real estate videos. My
                             edits have more than 1 million views across client projects.
                         </p>
