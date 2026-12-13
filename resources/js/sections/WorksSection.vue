@@ -11,6 +11,21 @@ const onKey = (e) => e.key === "Escape" && (playing.value = null);
 onMounted(() => window.addEventListener("keydown", onKey));
 onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 
+// Phones and tablets cannot play Google Drive videos inside the page
+// (Safari blocks the cookies the Drive player needs). On those devices,
+// open the video in Google Drive. Computers use the popup player.
+const isTouch = () =>
+    window.matchMedia("(pointer: coarse)").matches ||
+    /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+function play(v) {
+    if (isTouch()) {
+        window.open(v.url, "_blank", "noopener");
+    } else {
+        playing.value = v;
+    }
+}
+
 // Stop the page behind the player from scrolling.
 watch(playing, (v) => (document.body.style.overflow = v ? "hidden" : ""));
 </script>
@@ -63,7 +78,7 @@ watch(playing, (v) => (document.body.style.overflow = v ? "hidden" : ""));
                 v-for="v in videos"
                 :key="v.id"
                 :video="v"
-                @play="playing = v"
+                @play="play(v)"
             />
         </div>
 
@@ -71,7 +86,7 @@ watch(playing, (v) => (document.body.style.overflow = v ? "hidden" : ""));
         <Transition name="page">
             <div
                 v-if="playing"
-                class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 sm:p-6"
+                class="fixed inset-0 z-50 flex items-center justify-center bg-black p-3 sm:p-6"
                 @click.self="playing = null"
             >
                 <button
