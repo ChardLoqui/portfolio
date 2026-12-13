@@ -8,7 +8,7 @@ import { asset } from "../base";
 
 const points = [
     "Montages, mostly cars and real estate.",
-    "1M+ views across client work.",
+    "1M+ views across client projects.",
     "The hook lands in the first second.",
     "No slow parts. Every cut hits the beat.",
     "People watch to the end. That is the point.",
