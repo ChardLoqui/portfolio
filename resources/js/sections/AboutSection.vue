@@ -7,11 +7,11 @@ import { asset } from "../base";
 // short sentences, active voice, one idea per sentence.
 
 const points = [
-    "I edit many types of videos.",
-    "My specialty is montages, mainly automotive and real estate videos.",
-    "My edits have more than 1 million views across client projects.",
-    "I start each video with a strong hook. The hook stops the scroll in the first seconds.",
-    "I edit for viewer retention. I cut slow parts, match each cut to the music and keep the pace high.",
+    "Montages, mostly cars and real estate.",
+    "1M+ views across client work.",
+    "The hook lands in the first second.",
+    "No slow parts. Every cut hits the beat.",
+    "People watch to the end. That is the point.",
 ];
 
 const skills = [
@@ -81,7 +81,7 @@ const software = [
                     <h2
                         class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl"
                     >
-                        I make videos that people watch to the end.
+                        I just make people keep watching.
                     </h2>
                     <ul
                         class="mt-6 space-y-3 text-base leading-relaxed text-zinc-400 sm:text-lg"
