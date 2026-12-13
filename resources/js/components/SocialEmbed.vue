@@ -1,4 +1,6 @@
 <script setup>
+import ExternalIcon from './ExternalIcon.vue';
+
 defineProps({ item: Object });
 </script>
 
@@ -22,12 +24,12 @@ defineProps({ item: Object });
             rel="noopener"
             class="flex items-center justify-between px-4 py-3 text-sm text-zinc-400 transition hover:text-white"
         >
-            <span class="flex items-center gap-2">
-                <span class="size-2 rounded-full" :class="item.type === 'tiktok' ? 'bg-cyan-400' : 'bg-pink-500'"></span>
+            <span class="flex min-w-0 items-center gap-2">
+                <span class="size-2 shrink-0 rounded-full" :class="item.type === 'tiktok' ? 'bg-cyan-400' : 'bg-pink-500'"></span>
                 {{ item.type === 'tiktok' ? 'TikTok' : 'Instagram' }}
-                <span v-if="item.author" class="text-zinc-600">{{ item.author }}</span>
+                <span v-if="item.author" class="truncate text-zinc-600">{{ item.author }}</span>
             </span>
-            <span>Open ↗</span>
+            <span class="inline-flex shrink-0 items-center gap-1">Open <ExternalIcon /></span>
         </a>
     </div>
 </template>

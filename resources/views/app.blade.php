@@ -4,8 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Richard Loquillano — Video Editor</title>
-    <meta name="description" content="Video editor based in the Philippines specializing in car edits, real estate videos and montages. 1M+ views across client projects.">
+    <title>Richard Loquillano, Video Editor</title>
+    <meta name="description" content="Richard Loquillano is a video editor in the Philippines. Automotive edits, real estate videos and montages. More than 1 million views across client projects.">
     <meta name="theme-color" content="#0b0b0d">
     <meta property="og:image" content="{{ asset('images/richard.jpg') }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}">

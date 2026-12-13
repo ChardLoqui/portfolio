@@ -1,13 +1,13 @@
 {
     "videos": [
         {
-            "title": "Subaru WRX — Car Edit",
-            "tag": "Car Edit",
+            "title": "Subaru WRX",
+            "tag": "Automotive",
             "drive": "https://drive.google.com/file/d/15KfPV4rFmPGHXnfOS_lyZL9FLqBAi7Px/view?usp=sharing"
         },
         {
-            "title": "GTR R32 — Car Edit",
-            "tag": "Car Edit",
+            "title": "Nissan GTR R32",
+            "tag": "Automotive",
             "drive": "https://drive.google.com/file/d/1KMgCm49UvDpgq2Mq7Oyk2ujduMJ5e31C/view?usp=sharing"
         },
         {
@@ -16,8 +16,8 @@
             "drive": "https://drive.google.com/file/d/1QJFRPJbY43cY52D08DOiYnxdEOQUnhW8/view?usp=sharing"
         },
         {
-            "title": "Ted Talk Type",
-            "tag": "Talk / Long-form",
+            "title": "Informative Talk",
+            "tag": "Informative",
             "drive": "https://drive.google.com/file/d/1IpSz8gAY2Z6gYby6KDJFHSqHzRwxS0Rv/view?usp=sharing"
         }
     ],
