@@ -1,12 +1,13 @@
 import { createApp } from 'vue';
 import { createRouter, createWebHistory } from 'vue-router';
 import App from './App.vue';
+import { base } from './base';
 import Home from './pages/Home.vue';
 import About from './pages/About.vue';
 import Contact from './pages/Contact.vue';
 
 const router = createRouter({
-    history: createWebHistory(),
+    history: createWebHistory(base || '/'),
     routes: [
         { path: '/', component: Home, meta: { title: 'Featured Works' } },
         { path: '/about', component: About, meta: { title: 'About' } },

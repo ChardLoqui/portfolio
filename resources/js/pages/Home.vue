@@ -1,26 +1,16 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref } from "vue";
-import LocalVideoCard from "../components/LocalVideoCard.vue";
+import VideoCard from "../components/VideoCard.vue";
 import SocialEmbed from "../components/SocialEmbed.vue";
 import PhotoCredit from "../components/PhotoCredit.vue";
+import { videos as local, reels as social } from "../data/works.js";
+import { asset } from "../base";
 
-const local = ref([]);
-const social = ref([]);
-const loading = ref(true);
 const playing = ref(null);
 
 const onKey = (e) => e.key === "Escape" && (playing.value = null);
 
-onMounted(async () => {
-    window.addEventListener("keydown", onKey);
-    try {
-        const data = await (await fetch("/api/works")).json();
-        local.value = data.local;
-        social.value = data.social;
-    } finally {
-        loading.value = false;
-    }
-});
+onMounted(() => window.addEventListener("keydown", onKey));
 onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 </script>
 
@@ -79,7 +69,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
                         class="absolute -inset-3 -rotate-2 rounded-3xl border border-accent/30"
                     ></div>
                     <img
-                        src="/images/richard.jpg"
+                        :src="asset('/images/richard.jpg')"
                         alt="Richard Loquillano"
                         class="relative aspect-[4/3] w-full rounded-3xl object-cover object-[60%_center] shadow-2xl shadow-black/60"
                     />
@@ -105,19 +95,11 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
                 >
             </div>
 
-            <div v-if="loading" class="grid gap-5 sm:grid-cols-2">
-                <div
-                    v-for="n in 4"
-                    :key="n"
-                    class="aspect-video animate-pulse rounded-2xl bg-panel"
-                ></div>
-            </div>
-
-            <template v-else>
+            <div>
                 <div v-if="local.length" class="grid gap-5 sm:grid-cols-2">
-                    <LocalVideoCard
+                    <VideoCard
                         v-for="v in local"
-                        :key="v.file"
+                        :key="v.id"
                         :video="v"
                         @play="playing = v"
                     />
@@ -137,7 +119,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
                 >
                     <SocialEmbed v-for="s in social" :key="s.id" :item="s" />
                 </div>
-            </template>
+            </div>
         </section>
 
         <!-- Lightbox player -->
@@ -155,19 +137,25 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
                     ×
                 </button>
                 <div class="w-full max-w-5xl">
-                    <video
-                        :src="playing.src"
-                        controls
-                        autoplay
-                        playsinline
-                        class="max-h-[80vh] w-full rounded-xl bg-black"
-                    ></video>
-                    <p class="mt-3 font-display text-lg text-white">
-                        {{ playing.title }}
-                        <span class="ml-2 text-sm text-zinc-500">{{
-                            playing.tag
-                        }}</span>
-                    </p>
+                    <div class="aspect-video w-full overflow-hidden rounded-xl bg-black">
+                        <iframe
+                            :src="playing.embed"
+                            class="size-full"
+                            allow="autoplay; fullscreen"
+                            allowfullscreen
+                            frameborder="0"
+                            :title="playing.title"
+                        ></iframe>
+                    </div>
+                    <div class="mt-3 flex items-baseline justify-between gap-4">
+                        <p class="font-display text-lg text-white">
+                            {{ playing.title }}
+                            <span class="ml-2 text-sm text-zinc-500">{{ playing.tag }}</span>
+                        </p>
+                        <a :href="playing.url" target="_blank" rel="noopener" class="shrink-0 text-sm text-zinc-400 hover:text-white">
+                            Open in Google Drive ↗
+                        </a>
+                    </div>
                 </div>
             </div>
         </Transition>

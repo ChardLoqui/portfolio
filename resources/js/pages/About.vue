@@ -1,5 +1,6 @@
 <script setup>
 import PhotoCredit from '../components/PhotoCredit.vue';
+import { asset } from '../base';
 
 const stats = [
     { value: '1M+', label: 'views generated across client projects' },
@@ -33,7 +34,7 @@ const software = [
         <section class="grid items-center gap-12 lg:grid-cols-2">
             <figure class="relative order-2 lg:order-1">
                 <img
-                    src="/images/richard.jpg"
+                    :src="asset('/images/richard.jpg')"
                     alt="Richard Loquillano holding a camera at night in the city"
                     class="aspect-[4/5] w-full rounded-3xl object-cover object-[62%_center]"
                 />

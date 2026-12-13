@@ -4,31 +4,24 @@ import { ref } from 'vue';
 defineProps({ video: Object });
 defineEmits(['play']);
 
-const preview = ref(null);
-const hover = (on) => {
-    const v = preview.value;
-    if (!v) return;
-    if (on) v.play().catch(() => {});
-    else v.pause();
-};
+const broken = ref(false);
 </script>
 
 <template>
     <button
         class="group relative block aspect-video w-full overflow-hidden rounded-2xl border border-line bg-panel text-left"
         @click="$emit('play', video)"
-        @mouseenter="hover(true)"
-        @mouseleave="hover(false)"
     >
-        <video
-            ref="preview"
-            :src="video.src + '#t=1'"
-            preload="metadata"
-            muted
-            loop
-            playsinline
-            class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.03]"
-        ></video>
+        <img
+            v-if="!broken"
+            :src="video.thumb"
+            :alt="video.title"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.04]"
+            @error="broken = true"
+        />
+        <div v-else class="absolute inset-0 bg-gradient-to-br from-accent/30 via-panel to-ink"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
 
         <span class="absolute top-4 left-4 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-zinc-200 backdrop-blur">
