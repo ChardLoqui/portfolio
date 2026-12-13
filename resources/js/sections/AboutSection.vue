@@ -26,7 +26,7 @@ const creators = [
     {
         name: "DJ Perez",
         handle: "@djperezzz",
-        url: "https://www.tiktok.com/@djperezzz",
+        url: "",
         text: "Short-form videos for TikTok and Instagram.",
     },
 ];
